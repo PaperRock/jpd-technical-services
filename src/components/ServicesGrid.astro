@@ -1,0 +1,67 @@
+---
+
+const services = [
+  {
+    title: 'CCTV Drainage Surveys',
+    description: 'High-definition CCTV drainage surveys using state-of-the-art equipment. We inspect pipes from 50mm to 600mm diameter, identifying blockages, collapses, root ingress, and structural defects with detailed video evidence and comprehensive reports.',
+    icon: 'camera',
+    features: ['HD camera inspection', 'Pipe condition reports', 'Defect classification', 'Video evidence provided'],
+  },
+  {
+    title: 'Drainage CAD Production',
+    description: 'Accurate drainage record drawing production using industry-standard CAD software. We create detailed as-built drawings, drainage layout plans, and sewer maps for residential and commercial properties across London and Surrey.',
+    icon: 'blueprint',
+    features: ['AutoCAD &amp; MicroStation', 'As-built drawings', 'Drainage layout plans', 'Sewer network maps'],
+  },
+  {
+    title: 'Drainage Consultancy',
+    description: 'Expert drainage consultancy services including problem diagnosis, remediation recommendations, and drainage strategy development. We work with homeowners, developers, and commercial clients to solve complex drainage challenges.',
+    icon: 'consult',
+    features: ['Problem diagnosis', 'Remediation planning', 'Drainage strategies', 'Technical reports'],
+  },
+];
+
+const iconPaths: Record<string, string> = {
+  camera: 'M22.205 9.41v5.13c.01.382-.087.76-.28 1.09a2.13 2.13 0 0 1-.86.77a2 2 0 0 1-.9.21h-.25a2.07 2.07 0 0 1-1-.43l-2.53-2v.91a4.34 4.34 0 0 1-4.34 4.34h-5.91a4.37 4.37 0 0 1-3.07-1.27a4.31 4.31 0 0 1-1.27-3.07V8.92a4.298 4.298 0 0 1 .33-1.66a4.38 4.38 0 0 1 2.35-2.36a4.31 4.31 0 0 1 1.66-.33h5.79a4.4 4.4 0 0 1 1.67.33a4.38 4.38 0 0 1 2.35 2.36c.22.529.33 1.097.32 1.67v.9l2.53-2a2.09 2.09 0 0 1 3.06.53c.207.313.328.675.35 1.05',
+  blueprint: 'M20.03 6.313a6.15 6.15 0 0 0-4.28-4.26a1.87 1.87 0 0 0-.91 0a1.89 1.89 0 0 0-.77.46l-1.82 1.83l-7.83 7.83a1.65 1.65 0 0 0-.52 1l-.49 3.42a1.74 1.74 0 0 0 .07.82c.09.262.237.502.43.7c.192.2.428.35.69.44c.188.06.383.09.58.09c.083.01.167.01.25 0l3.45-.49a2 2 0 0 0 1-.5l9.67-9.67a1.93 1.93 0 0 0 .45-.77a1.9 1.9 0 0 0 .03-.9m-1.47.5a.27.27 0 0 1-.07.13l-1.3 1.3l-3.35-3.31l1.29-1.3a.35.35 0 0 1 .13-.08a.24.24 0 0 1 .12 0a4.62 4.62 0 0 1 3.19 3.15a.26.26 0 0 1-.01.11m1.66 15.19H3.79a.75.75 0 1 1 0-1.5h16.42a.75.75 0 1 1 0 1.5z',
+  consult: 'M20.37 21.25a.75.75 0 0 1-.75.75H4.38a.75.75 0 0 1-.75-.75c0-4.1 4.5-7.28 8.37-7.28c3.87 0 8.37 3.18 8.37 7.28M17.1 7.11A5.1 5.1 0 1 1 12 2a5.11 5.11 0 0 1 5.1 5.11',
+};
+---
+
+<section id="services" class="section-padding bg-brand-tan/30">
+  <div class="container-wide">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="text-brand-red font-semibold text-sm tracking-widest uppercase">Our Expertise</span>
+      <h2 class="section-title mt-2">Comprehensive Drainage Services</h2>
+      <p class="section-subtitle mx-auto">
+        From detailed surveys to accurate CAD drawings and expert consultancy, we provide end-to-end drainage solutions across London, Surrey and the South of UK.
+      </p>
+    </div>
+
+    <div class="mt-16 grid md:grid-cols-3 gap-8">
+      {services.map((service) => (
+        <div class="card p-8 flex flex-col">
+          <div class="w-14 h-14 bg-brand-red/10 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-brand-red" fill="currentColor" viewBox="0 0 24 24">
+              <path d={iconPaths[service.icon]} />
+            </svg>
+          </div>
+
+          <h3 class="text-xl font-bold text-brand-charcoal mb-3">{service.title}</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6">{service.description}</p>
+
+          <ul class="mt-auto space-y-2.5">
+            {service.features.map((feature) => (
+              <li class="flex items-start gap-2 text-sm text-gray-700">
+                <svg class="w-5 h-5 text-brand-red flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
