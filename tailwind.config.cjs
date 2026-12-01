@@ -15,6 +15,7 @@ module.exports = {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         display: ['Inter', 'system-ui', 'sans-serif'],
+        logo: ['Impact', 'Haettenschweiler', 'Arial Narrow Bold', 'sans-serif'],
       },
     },
   },
